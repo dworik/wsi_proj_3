@@ -75,19 +75,32 @@ Analiza jednoznacznie wskazuje, że LSTM oraz branżowy FinBERT nie wygenerował
 ![Zdolność predykcyjna rynków: Porównanie korelacji Spearmana](wykres_korelacji_osobny.png)
 ![Istotność statystyczna (P-Value) modeli](wykres_pvalue_osobny.png)
 
-## 3.3. Szoki informacyjne i demografia dyskusji
-Postanowiliśmy sprawdzić, czy filtrowanie szumu informacyjnego poprawia zdolność predykcyjną modelu DistilBERT. Podział spółek na sektory wykazał, że dla branży dóbr konsumenckich korelacja nie istnieje ($p=0.659$). Wpisy na temat tych marek mają charakter czysto popkulturowy. Zjawisko wskaźnika kontrariańskiego ($r_s = -0.1150$) występuje wyłącznie w sektorze technologicznym, gdzie dyskusje prowadzą pasjonaci i inwestorzy detaliczni.
+## 3.3. Demografia dyskusji (Tech vs Consumer)
 
-Dodatkowo odizolowaliśmy zjawisko tzw. szoków informacyjnych (górne 20% dni o najwyższym wolumenie tweetów). W warunkach podwyższonej uwagi tłumu, siła ujemnej korelacji 3-dniowej skoczyła z bazowego poziomu -0.0402 aż do -0.1039 ($p=0.0038$). Udowadnia to, że wysoki wolumen dyskusji ułatwia modelom LLM ekstrakcję użytecznego sygnału.
+Zdolność predykcyjna modelu DistilBERT (okno 1-dniowe) zależy od specyfiki analizowanej branży. Zjawisko wskaźnika kontrariańskiego ujawnia się wyłącznie w sektorze technologicznym, wokół którego dyskutują inwestorzy. Wpisy o dobrach konsumenckich stanowią dla modelu losowy, popkulturowy szum.
 
-## 3.4. Symulacja strategii inwestycyjnej (Backtesting)
+| Sektor | Korelacja (r_s) | P-value |
+| :--- | :---: | :---: |
+| **Tech** | -0.1150 | 0.0114 |
+| **Consumer** | -0.0250 | 0.6590 |
+
+## 3.4. Szoki informacyjne
+
+Odizolowano zjawisko szoków informacyjnych (górne 20% dni o najwyższym wolumenie tweetów), aby ocenić wpływ natężenia uwagi tłumu na jakość predykcji. Wykazano, że wysoki wolumen dyskusji nie zagłusza modelu, lecz ułatwia mu ekstrakcję sygnału – w tych warunkach siła ujemnej korelacji (okno 3-dniowe) rośnie ponad dwukrotnie.
+
+| Próbka danych | Korelacja (r_s) | P-value |
+| :--- | :---: | :---: |
+| Cały zbiór (Baza) | -0.0402 | 0.0129 |
+| **Szoki informacyjne (Top 20%)** | **-0.1039** | **0.0038** |
+
+## 3.5. Symulacja strategii inwestycyjnej (Backtesting)
 Wykorzystując kontrariańską naturę sygnałów z modelu DistilBERT, przeprowadziliśmy historyczną symulację strategii inwestycyjnej: zajęcie pozycji długiej (Kup) w momentach ekstremalnego strachu na Twitterze oraz pozycji krótkiej (Sprzedaj) w dniach skrajnej euforii. 
 
 ![Symulacja Krzywej Kapitału: Strategia kontrariańska DistilBERT vs Szeroki Rynek](krzywa_kapitalu.png)
 
 Jak ukazuje powyższy wykres, portfel sterowany sentymentem z potoku NLP był w stanie systematycznie akumulować dodatni kapitał, stanowiąc zyskowną alternatywę dla szerokiego rynku.
 
-## 3.5. Weryfikacja pobocznych hipotez behawioralnych
+## 3.6. Weryfikacja pobocznych hipotez behawioralnych
 W ramach projektu przetestowaliśmy również szereg innych hipotez z zakresu finansów behawioralnych. Sprawdziliśmy, czy tłum wykazuje tzw. "naiwne podążanie za trendem", próbując przewidzieć dzisiejszy sentyment na podstawie wczorajszej ceny – korelacja okazała się nieistotna statystycznie ($p > 0.47$). Nie znaleźliśmy również rzetelnych dowodów na występowanie "asymetrii strachu" (zwiększonej skuteczności modelu tylko w momentach rynkowej paniki). Zbadaliśmy także zależność samego wolumenu publikowanych wpisów od zmienności giełdowej. Choć zależność ta jest zauważalna ($p=0.02$), to jej siła ($r_s = 0.0369$) jest zbyt mała, aby same zliczenia tweetów, bez wykorzystania zaawansowanej analizy semantycznej, mogły pełnić funkcję radaru ryzyka.
 
 # 4. Wnioski
