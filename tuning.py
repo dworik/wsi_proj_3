@@ -11,7 +11,7 @@ if torch.cuda.is_available():
 else:
     print("Nie znaleziono karty.")
 
-print("\n=== ETAP 2: POBIERANIE DANYCH DO NAUKI ===")
+print("\n=== ETAP 1: POBIERANIE DANYCH DO NAUKI ===")
 
 dataset = load_dataset("zeroshot/twitter-financial-news-sentiment")
 
@@ -23,7 +23,7 @@ def tokenize_function(examples):
 
 tokenized_datasets = dataset.map(tokenize_function, batched=True)
 
-print("\n=== ETAP 3: TRENOWANIE MODELU ===")
+print("\n=== ETAP 2: TRENOWANIE MODELU ===")
 model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=3)
 model.to(device)
 
@@ -59,7 +59,7 @@ print("\nZapisywanie wytrenowanego modelu na dysku...")
 trainer.save_model("./moj_finansowy_model_gotowy")
 tokenizer.save_pretrained("./moj_finansowy_model_gotowy")
 
-print("\n=== ETAP 4: UŻYCIE MODELU NA DANYCH PROJEKTOWYCH ===")
+print("\n=== ETAP 3: UŻYCIE MODELU NA DANYCH PROJEKTOWYCH ===")
 moj_pipeline = pipeline("text-classification", model="./moj_finansowy_model_gotowy", tokenizer="./moj_finansowy_model_gotowy", device=0 if torch.cuda.is_available() else -1)
 
 df_kaggle = pd.read_csv('reduced_dataset-release.csv', on_bad_lines='skip', low_memory=False)

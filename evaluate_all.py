@@ -29,7 +29,7 @@ def classify_tweet(text):
     except:
         return 0
 
-print("\n=== ETAP 3: WIELKIE OCENIANIE (TO MOŻE POTRWAĆ KILKA MINUT) ===")
+print("\n=== ETAP 3: OCENIANIE (TO MOŻE POTRWAĆ KILKA MINUT) ===")
 df['MY_CUSTOM_SENTIMENT'] = df['TWEET'].progress_apply(classify_tweet)
 
 print("\n=== ETAP 4: ZAPISYWANIE WYNIKÓW ===")
