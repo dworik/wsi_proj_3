@@ -14,7 +14,7 @@ Głównym celem projektu jest zbudowanie potoku NLP i zbadanie zdolności predyk
 Aby kompleksowo sprawdzić możliwości analizy tekstu, zrealizowaliśmy i porównaliśmy dwa odmienne podejścia:
 
 1. **Bezpośrednia klasyfikacja kierunku ceny:** Weryfikacja, czy tradycyjne algorytmy uczenia maszynowego (Regresja Logistyczna, XGBoost) oraz sieci neuronowe (MLP) zasilane wektorami słów (TF-IDF, GloVe) potrafią z samego tekstu i podstawowych danych rynkowych przewidzieć, do której z 5 klas (od silnych spadków po silne wzrosty) trafi dana spółka.
-2. **Analiza sentymentu i badanie korelacji (Transformery):** Zastosowanie nowoczesnych modeli językowych (DistilBERT, FinBERT) do oceny wydźwięku tweetów, a następnie zderzenie uśrednionego nastroju tłumu z rzeczywistymi zachowaniami giełdy. Pozwala to przetestować hipotezy behawioralne, np. czy ulica ma rację, czy raczej pełni rolę wskaźnika kontrariańskiego (tłum kupuje na górce i panikuje w dołku).
+2. **Analiza sentymentu i badanie korelacji:** Zastosowanie nowoczesnych modeli językowych (DistilBERT, FinBERT) do oceny wydźwięku tweetów, a następnie zderzenie uśrednionego nastroju tłumu z rzeczywistymi zachowaniami giełdy. Pozwala to przetestować hipotezy behawioralne, np. czy ulica ma rację, czy raczej pełni rolę wskaźnika kontrariańskiego (tłum kupuje na górce i panikuje w dołku).
 
 ## 2. Metody i Dane
 
@@ -51,7 +51,7 @@ W pierwszej fazie eksperymentów przetestowaliśmy zdolność modeli uczenia mas
 | Algorytm Klasyfikacji | Preprocessing / Cechy | 1 Dzień (Acc / F1) | 3 Dni (Acc / F1) | 7 Dni (Acc / F1) |
 | :--- | :--- | :---: | :---: | :---: |
 | Regresja Logistyczna | TF-IDF | 56.8% / 0.52 | 45.5% / 0.46 | 50.3% / 0.49 |
-| XGBoost (GPU) | TF-IDF | 50.0% / 0.35 | 23.5% / 0.16 | 21.3% / 0.16 |
+| XGBoost | TF-IDF | 50.0% / 0.35 | 23.5% / 0.16 | 21.3% / 0.16 |
 | Regresja Logistyczna | TF-IDF + Dane rynkowe | 57.2% / 0.53 | 48.0% / 0.48 | 52.1% / 0.51 |
 | Regresja Logistyczna | GloVe + Dane rynkowe | 50.2% / 0.37 | 33.5% / 0.32 | 36.7% / 0.34 |
 | **Sieć Neuronowa (MLP)** | **GloVe + Dane rynkowe** | **75.0% / 0.74** | **70.3% / 0.70** | **84.5% / 0.84** |
