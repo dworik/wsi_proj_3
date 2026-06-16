@@ -1,0 +1,7 @@
+*.png
+*.csv
+.venv/
+__pycache__/
+moje_wyniki_treningu/
+moj_finansowy_model_gotowy/
+*.npy
